@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Mastery | ROADMAP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root { --accent: #00f2ff; }
+        body { font-family: 'Inter', sans-serif; background: #020617; color: white; margin: 0; }
+        
+        .sidebar { width: 280px; height: 100vh; position: fixed; left: 0; top: 0; background: rgba(8, 14, 30, 0.98); border-right: 1px solid rgba(255,255,255,0.05); backdrop-filter: blur(20px); z-index: 50; }
+        .main-content { margin-left: 280px; padding: 40px; min-height: 100vh; }
+        
+        .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 16px; color: #64748b; font-weight: 700; text-decoration: none; margin: 4px 16px; transition: 0.2s; }
+        .sidebar-link:hover { background: rgba(255,255,255,0.05); color: white; }
+        .sidebar-link.active { background: linear-gradient(135deg, rgba(0, 242, 255, 0.1), rgba(124, 58, 237, 0.1)); border: 1px solid rgba(0, 242, 255, 0.2); color: var(--accent); }
+
+        .glass-card { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 32px; }
+        
+        .skill-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px; padding: 20px; cursor: pointer; transition: 0.3s; }
+        .skill-card:hover { background: rgba(255,255,255,0.04); border-color: var(--accent); transform: translateY(-4px); }
+        .skill-card.active { border-color: var(--accent); background: rgba(0, 242, 255, 0.05); }
+
+        .roadmap-line { position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, rgba(0, 242, 255, 0.3), transparent); }
+        .topic-row { position: relative; padding-left: 50px; margin-bottom: 24px; }
+        .topic-dot { position: absolute; left: 11px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: #1e293b; border: 4px solid #020617; z-index: 10; cursor: pointer; }
+        .topic-dot.completed { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
+            .sidebar.active { transform: translateX(0); width: 85%; max-width: 300px; box-shadow: 0 0 100px rgba(0,0,0,0.8); display: block !important; }
+            .main-content { margin-left: 0; padding: 80px 16px 40px; }
+            .mobile-header { display: flex !important; }
+            .glass-card { padding: 20px 16px; }
+            h2 { font-size: 1.7rem !important; }
+        }
+    </style>
+</head>
+<body data-no-chatbot="true">
+
+    <div class="mobile-header fixed top-0 left-0 right-0 h-16 bg-slate-950/80 backdrop-blur-lg border-b border-white/5 z-[60] hidden items-center justify-between px-6">
+        <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-md bg-cyan-400"></div>
+            <span class="font-black italic text-cyan-400">ROADMAP</span>
+        </div>
+        <button onclick="document.getElementById('sidebar').classList.toggle('active')" class="p-2 text-slate-400">
+            <i data-lucide="menu"></i>
+        </button>
+    </div>
+
+    <aside id="sidebar" class="sidebar">
+        <div class="p-8 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-cyan-400 flex items-center justify-center"><i data-lucide="map" class="w-4 h-4 text-black"></i></div>
+            <span class="text-xl font-black tracking-tighter uppercase italic text-white">ROADMAP</span>
+        </div>
+        <nav class="mt-4">
+            <a href="dashboard.html" class="sidebar-link"><i data-lucide="layout-grid" class="w-5 h-5"></i> Overview</a>
+            <a href="marks.html" class="sidebar-link"><i data-lucide="award" class="w-5 h-5"></i> Academics</a>
+            <a href="analytics.html" class="sidebar-link"><i data-lucide="bar-chart-3" class="w-5 h-5"></i> Performance</a>
+            <a href="skill-programs.html" class="sidebar-link active"><i data-lucide="zap" class="w-5 h-5"></i> Skill Mastery</a>
+        </nav>
+        <div class="absolute bottom-8 left-0 right-0 px-4">
+            <a href="index.html" class="sidebar-link text-slate-500 hover:text-white border-none">
+                <i data-lucide="log-out" class="w-4 h-4"></i> Exit Dashboard
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="max-w-6xl mx-auto pt-16 lg:pt-0">
+            <header class="mb-12">
+                <h2 class="text-5xl font-black tracking-tighter uppercase">Skill <span class="text-cyan-400">Mastery</span></h2>
+                <p class="text-slate-400 mt-2">Level up your technical skills with structured roadmaps.</p>
+            </header>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-12" id="skill-selector"></div>
+
+            <div id="roadmap-view" class="glass-card hidden">
+                <div class="flex justify-between items-center mb-10 pb-10 border-b border-white/5">
+                    <div>
+                        <h3 id="active-skill-name" class="text-3xl font-black uppercase tracking-tight"></h3>
+                        <p id="skill-stats" class="text-slate-500 font-bold mt-1 uppercase text-xs tracking-widest"></p>
+                    </div>
+                    <div class="text-right">
+                        <div id="progress-percent" class="text-3xl font-black text-cyan-400">0%</div>
+                        <div class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Mastery Level</div>
+                    </div>
+                </div>
+
+                <div id="roadmap-content" class="relative">
+                    <div class="roadmap-line"></div>
+                    <!-- Topics -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script>
+        const SKILLS = window.SKILL_ROADMAPS || {};
+        let currentSkillId = null;
+        let progress = JSON.parse(localStorage.getItem('skill_progress_db')) || {};
+
+        function init() {
+            const selector = document.getElementById('skill-selector');
+            Object.entries(SKILLS).forEach(([id, skill]) => {
+                const card = document.createElement('div');
+                card.className = `skill-card flex flex-col items-center gap-3`;
+                card.onclick = () => showRoadmap(id);
+                card.innerHTML = `
+                    <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-cyan-400"><i data-lucide="${skill.icon}"></i></div>
+                    <span class="text-[10px] font-black uppercase text-slate-400 tracking-wider text-center">${skill.name}</span>
+                `;
+                selector.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function showRoadmap(id) {
+            currentSkillId = id;
+            const skill = SKILLS[id];
+            const view = document.getElementById('roadmap-view');
+            view.classList.remove('hidden');
+            
+            document.getElementById('active-skill-name').innerText = skill.name;
+            
+            const content = document.getElementById('roadmap-content');
+            content.innerHTML = '<div class="roadmap-line"></div>';
+            
+            let total = 0, done = 0;
+
+            skill.levels.forEach(level => {
+                const header = document.createElement('div');
+                header.className = 'text-[10px] font-black uppercase text-slate-600 tracking-[0.3em] mb-8 mt-12 first:mt-0';
+                header.innerText = level.name;
+                content.appendChild(header);
+
+                level.topics.forEach(topic => {
+                    total++;
+                    const isDone = progress[`${id}_${topic.id}`];
+                    if (isDone) done++;
+
+                    const row = document.createElement('div');
+                    row.className = 'topic-row';
+                    row.innerHTML = `
+                        <div class="topic-dot ${isDone ? 'completed' : ''}" onclick="toggleTopic('${topic.id}')"></div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-bold text-white text-lg">${topic.title}</h4>
+                                <p class="text-slate-500 text-sm mt-1">${topic.desc}</p>
+                            </div>
+                            <div class="text-[10px] font-black text-slate-700 uppercase tracking-widest mt-1">DAY ${topic.day}</div>
+                        </div>
+                    `;
+                    content.appendChild(row);
+                });
+            });
+
+            const percent = Math.round((done/total)*100);
+            document.getElementById('progress-percent').innerText = `${percent}%`;
+            document.getElementById('skill-stats').innerText = `${done} OF ${total} MODULES COMPLETED`;
+            
+            lucide.createIcons();
+        }
+
+        function toggleTopic(tid) {
+            const key = `${currentSkillId}_${tid}`;
+            progress[key] = !progress[key];
+            localStorage.setItem('skill_progress_db', JSON.stringify(progress));
+            showRoadmap(currentSkillId);
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

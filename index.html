@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Roadmap — Discover personalized career paths, track your progress, and master your future with AI-powered guidance.">
+    <title>Roadmap | Plan Your Future</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased bg-[#020617] text-white selection:bg-cyan-500/20">
+
+    <!-- Ambient background orbs -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- ── NAVBAR ── -->
+    <nav class="fixed top-0 left-0 right-0 z-[100] px-6 py-4 flex items-center justify-between glass-nav">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2">
+            <div class="relative w-8 h-8">
+                <div class="absolute inset-0 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600"></div>
+                <div class="absolute inset-[2px] rounded-md bg-[#020617] flex items-center justify-center">
+                    <i data-lucide="map" class="w-4 h-4 text-cyan-400"></i>
+                </div>
+            </div>
+            <span class="font-black text-lg tracking-tight text-white">ROADMAP</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-2">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="after-10th.html" class="nav-link">After 10th</a>
+            <a href="after-12th.html" class="nav-link">After 12th</a>
+            <a href="skill-programs.html" class="nav-link">Skill Programs</a>
+            <a href="dashboard.html" class="ml-2 w-10 h-10 rounded-full flex items-center justify-center border border-white/10 hover:border-cyan-500/40 transition-all">
+                <i data-lucide="user" class="w-5 h-5 text-slate-400"></i>
+            </a>
+        </div>
+
+        <!-- Hamburger -->
+        <button id="menu-toggle" class="md:hidden hamburger">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer md:hidden">
+        <a href="index.html" class="mobile-link active">Home</a>
+        <a href="after-10th.html" class="mobile-link">After 10th</a>
+        <a href="after-12th.html" class="mobile-link">After 12th</a>
+        <a href="skill-programs.html" class="mobile-link">Skill Programs</a>
+        <a href="dashboard.html" class="mobile-link">Dashboard</a>
+    </div>
+
+    <!-- ── HERO SECTION ── -->
+    <section class="relative z-10 pt-40 pb-24 px-6 overflow-hidden">
+
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+
+                <!-- Left: Text -->
+                <div class="flex-1 text-center lg:text-left space-y-8" id="hero-text">
+
+                    <div class="flex justify-center lg:justify-start">
+                        <div class="hero-badge">
+                            <span class="badge-dot"></span>
+                            Now with AI Guidance
+                        </div>
+                    </div>
+
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight">
+                        Master Your Path.<br>
+                        <span class="text-gradient">Shape Your Future.</span>
+                    </h1>
+
+                    <p class="text-lg text-slate-400 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                        Discover curated roadmaps for every stage — 10th, 12th, and beyond. 
+                        Track skills, plan smarter, and grow faster with intelligent guidance.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                        <a href="after-10th.html" class="btn-primary">
+                            Start Your Journey
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="dashboard.html" class="btn-secondary">
+                            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                            View Dashboard
+                        </a>
+                    </div>
+
+                    <!-- Micro stats -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
+                        <div class="stat-pill"><i data-lucide="users" class="w-3.5 h-3.5 text-cyan-400"></i> 50K+ Students</div>
+                        <div class="stat-pill"><i data-lucide="map" class="w-3.5 h-3.5 text-purple-400"></i> 200+ Roadmaps</div>
+                        <div class="stat-pill"><i data-lucide="star" class="w-3.5 h-3.5 text-pink-400"></i> 4.9 Rating</div>
+                    </div>
+                </div>
+
+                <!-- Right: SVG Illustration -->
+                <div class="flex-1 flex justify-center" id="hero-visual">
+                    <div class="hero-visual">
+                        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="gCyan" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#00f2ff" stop-opacity="0.9"/>
+                                    <stop offset="100%" stop-color="#00f2ff" stop-opacity="0"/>
+                                </radialGradient>
+                                <radialGradient id="gPurple" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.9"/>
+                                    <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+                                </radialGradient>
+                                <radialGradient id="gPink" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.9"/>
+                                    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+                                </radialGradient>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                    <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                </filter>
+                                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00f2ff"/>
+                                    <stop offset="50%" stop-color="#7c3aed"/>
+                                    <stop offset="100%" stop-color="#f472b6"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Outer spinning ring -->
+                            <g class="hero-svg-ring">
+                                <circle cx="200" cy="200" r="170" stroke="rgba(0,242,255,0.06)" stroke-width="1" stroke-dasharray="6 10"/>
+                            </g>
+                            <!-- Inner ring reverse -->
+                            <g class="hero-svg-ring-reverse">
+                                <circle cx="200" cy="200" r="130" stroke="rgba(124,58,237,0.1)" stroke-width="1" stroke-dasharray="4 8"/>
+                            </g>
+
+                            <!-- Glowing center orb -->
+                            <circle cx="200" cy="200" r="60" fill="rgba(0,242,255,0.04)" stroke="rgba(0,242,255,0.15)" stroke-width="1"/>
+                            <circle cx="200" cy="200" r="40" fill="rgba(124,58,237,0.08)" stroke="rgba(124,58,237,0.2)" stroke-width="1"/>
+                            <circle cx="200" cy="200" r="22" fill="url(#gPurple)" filter="url(#glow)"/>
+
+                            <!-- Center icon lines (roadmap symbol) -->
+                            <line x1="191" y1="200" x2="209" y2="200" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                            <line x1="200" y1="191" x2="200" y2="209" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+                            <!-- Connecting lines from center to nodes -->
+                            <line x1="200" y1="200" x2="60" y2="100" stroke="url(#lineGrad)" stroke-width="1" stroke-opacity="0.3"/>
+                            <line x1="200" y1="200" x2="340" y2="100" stroke="url(#lineGrad)" stroke-width="1" stroke-opacity="0.3"/>
+                            <line x1="200" y1="200" x2="60" y2="310" stroke="url(#lineGrad)" stroke-width="1" stroke-opacity="0.3"/>
+                            <line x1="200" y1="200" x2="340" y2="300" stroke="url(#lineGrad)" stroke-width="1" stroke-opacity="0.3"/>
+                            <line x1="200" y1="200" x2="200" y2="40" stroke="url(#lineGrad)" stroke-width="1" stroke-opacity="0.3"/>
+
+                            <!-- Floating Nodes -->
+                            <g class="float-node">
+                                <circle cx="60" cy="100" r="20" fill="rgba(0,242,255,0.1)" stroke="rgba(0,242,255,0.4)" stroke-width="1"/>
+                                <circle cx="60" cy="100" r="8" fill="url(#gCyan)" filter="url(#glow)"/>
+                            </g>
+                            <g class="float-node">
+                                <circle cx="340" cy="100" r="16" fill="rgba(124,58,237,0.1)" stroke="rgba(124,58,237,0.4)" stroke-width="1"/>
+                                <circle cx="340" cy="100" r="7" fill="url(#gPurple)" filter="url(#glow)"/>
+                            </g>
+                            <g class="float-node">
+                                <circle cx="60" cy="310" r="14" fill="rgba(244,114,182,0.1)" stroke="rgba(244,114,182,0.4)" stroke-width="1"/>
+                                <circle cx="60" cy="310" r="6" fill="url(#gPink)" filter="url(#glow)"/>
+                            </g>
+                            <g class="float-node">
+                                <circle cx="340" cy="300" r="18" fill="rgba(0,242,255,0.08)" stroke="rgba(0,242,255,0.3)" stroke-width="1"/>
+                                <circle cx="340" cy="300" r="7" fill="url(#gCyan)" filter="url(#glow)"/>
+                            </g>
+                            <g class="float-node">
+                                <circle cx="200" cy="40" r="13" fill="rgba(124,58,237,0.1)" stroke="rgba(124,58,237,0.35)" stroke-width="1"/>
+                                <circle cx="200" cy="40" r="5" fill="url(#gPurple)" filter="url(#glow)"/>
+                            </g>
+
+                            <!-- Small detail dots on rings -->
+                            <circle cx="370" cy="200" r="4" fill="rgba(0,242,255,0.5)" filter="url(#glow)"/>
+                            <circle cx="30" cy="200" r="3" fill="rgba(124,58,237,0.5)" filter="url(#glow)"/>
+                            <circle cx="200" cy="370" r="4" fill="rgba(244,114,182,0.5)" filter="url(#glow)"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider relative z-10"></div>
+
+    <!-- ── FEATURES SECTION ── -->
+    <section class="relative z-10 py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+
+            <!-- Section header -->
+            <div class="text-center mb-16 reveal">
+                <div class="hero-badge mb-6 mx-auto">
+                    <span class="badge-dot"></span>
+                    Everything You Need
+                </div>
+                <h2 class="text-4xl sm:text-5xl font-black tracking-tight mb-4">
+                    Built for <span class="text-gradient">Student Success</span>
+                </h2>
+                <p class="text-slate-400 text-lg max-w-xl mx-auto">
+                    From personalized paths to real-time analytics — every tool you need to navigate your career.
+                </p>
+            </div>
+
+            <!-- Feature cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="feature-card reveal">
+                    <div class="feature-icon bg-cyan-500/10 border border-cyan-500/20">
+                        <i data-lucide="compass" class="w-6 h-6 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Personalized Paths</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Tailored roadmaps based on your stream, interests, and career goals. No generic advice — just your unique journey.
+                    </p>
+                    <div class="mt-8 pt-6 border-t border-white/5">
+                        <a href="after-10th.html" class="text-cyan-400 text-sm font-semibold flex items-center gap-2 hover:gap-4 transition-all">
+                            Explore Paths <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="feature-card reveal" style="transition-delay:0.1s">
+                    <div class="feature-icon bg-purple-500/10 border border-purple-500/20">
+                        <i data-lucide="bar-chart-2" class="w-6 h-6 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Track Progress</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Visualize your growth in real time. Set milestones, track completions, and celebrate every step forward.
+                    </p>
+                    <div class="mt-8 pt-6 border-t border-white/5">
+                        <a href="dashboard.html" class="text-purple-400 text-sm font-semibold flex items-center gap-2 hover:gap-4 transition-all">
+                            Open Dashboard <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="feature-card reveal" style="transition-delay:0.2s">
+                    <div class="feature-icon bg-pink-500/10 border border-pink-500/20">
+                        <i data-lucide="bot" class="w-6 h-6 text-pink-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">AI Help Bot</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Got doubts? Ask Aria — your personal AI study assistant. Get instant guidance on streams, courses, exams, and career paths.
+                    </p>
+                    <div class="mt-8 pt-6 border-t border-white/5">
+                        <button onclick="document.getElementById('chat-toggle').click()" class="text-pink-400 text-sm font-semibold flex items-center gap-2 hover:gap-4 transition-all cursor-pointer bg-transparent border-none">
+                            Ask Aria <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider relative z-10"></div>
+
+    <!-- ── PRODUCTIVITY SECTION ── -->
+    <section class="relative z-10 py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+
+            <div class="text-center mb-16 reveal">
+                <div class="hero-badge mb-6 mx-auto">
+                    <span class="badge-dot" style="background:rgba(168,85,247,1); box-shadow:0 0 8px rgba(168,85,247,1)"></span>
+                    Your Workspace
+                </div>
+                <h2 class="text-4xl sm:text-5xl font-black tracking-tight mb-4">
+                    Stay <span class="text-gradient">Organized</span>
+                </h2>
+                <p class="text-slate-400 text-lg max-w-lg mx-auto">
+                    Manage tasks and schedule important dates — all in one place, right on your homepage.
+                </p>
+            </div>
+
+            <div class="responsive-grid" id="cards">
+
+                <!-- Notepad -->
+                <div class="card-roadmap reveal">
+                    <div class="flex items-center gap-4 mb-7">
+                        <div class="w-11 h-11 bg-cyan-500/10 rounded-2xl flex items-center justify-center border border-cyan-500/20">
+                            <i data-lucide="edit-3" class="w-5 h-5 text-cyan-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Notepad</h3>
+                            <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Manage Tasks</p>
+                        </div>
+                    </div>
+
+                    <div class="todo-input-group">
+                        <input type="text" id="todo-input" placeholder="Add a new task..." class="todo-input">
+                        <button id="add-todo-btn" class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-cyan-400 hover:text-white transition-colors">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <ul id="todo-list" class="space-y-2.5 max-h-[260px] overflow-y-auto pr-1 custom-scrollbar"></ul>
+                </div>
+
+                <!-- Calendar -->
+                <div class="card-roadmap reveal" style="transition-delay:0.1s">
+                    <div class="flex items-center justify-between mb-7">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 bg-purple-500/10 rounded-2xl flex items-center justify-center border border-purple-500/20">
+                                <i data-lucide="calendar" class="w-5 h-5 text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Calendar</h3>
+                                <p id="calendar-month" class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Month Year</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button id="prev-month" class="calendar-header-btn"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                            <button id="next-month" class="calendar-header-btn"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-7 gap-1 text-center text-[9px] font-black text-slate-600 uppercase tracking-widest mb-3">
+                        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                    </div>
+                    <div id="calendar-days" class="calendar-grid mb-5"></div>
+
+                    <!-- Reminders Panel -->
+                    <div class="pt-5 border-t border-white/5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 id="selected-date-label" class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Select a date</h4>
+                            <div class="w-1.5 h-1.5 rounded-full bg-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.6)]"></div>
+                        </div>
+                        <div class="todo-input-group !mb-0">
+                            <input type="text" id="reminder-input" placeholder="Add reminder..." class="todo-input !text-xs" style="padding: 9px 36px 9px 14px;">
+                            <button id="add-reminder-btn" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-purple-400 hover:text-white transition-colors">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                        <ul id="reminders-list" class="space-y-2 max-h-[110px] overflow-y-auto pr-1 custom-scrollbar"></ul>
+                    </div>
+                </div>
+
+                <!-- Skill Programs Preview -->
+                <div class="card-roadmap reveal" style="transition-delay:0.2s">
+                    <div class="flex items-center gap-4 mb-7">
+                        <div class="w-11 h-11 bg-indigo-500/10 rounded-2xl flex items-center justify-center border border-indigo-500/20">
+                            <i data-lucide="code-2" class="w-5 h-5 text-indigo-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Skill Programs</h3>
+                            <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Learn & Track</p>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-400 text-sm mb-7 leading-relaxed">Structured 28-day roadmaps for programming languages. Track your daily progress.</p>
+
+                    <div id="skill-preview-list" class="space-y-4 mb-7">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div class="mt-auto pt-6 border-t border-white/5">
+                        <a href="skill-programs.html" class="text-indigo-400 text-sm font-semibold flex items-center gap-2 hover:gap-4 transition-all">
+                            Explore Programs <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chatbot is dynamically injected by js/chatbot.js -->
+
+    <!-- ── FOOTER ── -->
+    <footer class="relative z-10 py-10 border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-5 h-5 rounded-md bg-gradient-to-br from-cyan-400 to-purple-600 shadow-[0_0_10px_rgba(0,242,255,0.3)]"></div>
+                <span class="font-black text-sm text-white tracking-tight">ROADMAP</span>
+            </div>
+            <p class="text-slate-600 text-xs font-medium">© 2026 ROADMAP. Designed for student success.</p>
+            <div class="flex items-center gap-5">
+                <a href="after-10th.html" class="text-slate-600 hover:text-slate-300 text-xs transition-colors">After 10th</a>
+                <a href="after-12th.html" class="text-slate-600 hover:text-slate-300 text-xs transition-colors">After 12th</a>
+                <a href="skill-programs.html" class="text-slate-600 hover:text-slate-300 text-xs transition-colors">Skill Programs</a>
+                <a href="dashboard.html" class="text-slate-600 hover:text-slate-300 text-xs transition-colors">Dashboard</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="fixed bottom-10 right-10 z-[1000] flex flex-col gap-3"></div>
+
+    <script>
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-[#0f172a] border border-white/10 border-l-4 border-l-cyan-400 px-6 py-4 rounded-2xl flex items-center gap-4 shadow-2xl translate-x-full transition-all duration-500';
+            toast.innerHTML = `
+                <div class="w-8 h-8 bg-cyan-400/10 rounded-lg flex items-center justify-center text-cyan-400">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                </div>
+                <span class="text-sm font-bold text-white">${msg}</span>
+            `;
+            container.appendChild(toast);
+            if (window.lucide) lucide.createIcons();
+            
+            setTimeout(() => toast.classList.remove('translate-x-full'), 100);
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        }
+    </script>
+    <script src="js/productivity.js"></script>
+    <script src="js/chatbot-data.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/library-data.js"></script>
+    <script src="js/library.js"></script>
+    <script src="./js/store.js"></script>
+    <script src="./js/data.js"></script>
+    <script>
+        function renderSkillPreview() {
+            const container = document.getElementById('skill-preview-list');
+            if (!container) return;
+
+            const colorGradients = {
+                blue: 'from-blue-500 to-blue-400',
+                cyan: 'from-cyan-400 to-cyan-300',
+                orange: 'from-orange-500 to-orange-400',
+                yellow: 'from-yellow-500 to-yellow-400',
+                amber: 'from-amber-500 to-amber-400'
+            };
+            const colorTexts = {
+                blue: 'text-blue-400',
+                cyan: 'text-cyan-400',
+                orange: 'text-orange-400',
+                yellow: 'text-yellow-400',
+                amber: 'text-amber-400'
+            };
+
+            container.innerHTML = Object.entries(window.SKILL_ROADMAPS).slice(0, 4).map(([id, skill]) => {
+                const userSkill = window.store.data.skills.find(s => s.id === id);
+                const completedCount = userSkill ? userSkill.completedTopics.length : 0;
+                const totalTopics = skill.levels.reduce((acc, l) => acc + l.topics.length, 0);
+                const percent = totalTopics > 0 ? Math.round((completedCount / totalTopics) * 100) : 0;
+                const grad = colorGradients[skill.color] || colorGradients.blue;
+                const txt = colorTexts[skill.color] || colorTexts.blue;
+
+                return `
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                            <span>${skill.name}</span>
+                            <span class="${txt}">${percent}%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r ${grad} shadow-[0_0_12px_rgba(99,102,241,0.3)]" style="width:${percent}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.store.subscribe(renderSkillPreview);
+    </script>
+    <script>
+        // Init icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        
+        if (menuToggle && mobileDrawer) {
+            menuToggle.onclick = () => {
+                menuToggle.classList.toggle('active');
+                mobileDrawer.classList.toggle('active');
+                document.body.style.overflow = mobileDrawer.classList.contains('active') ? 'hidden' : '';
+            };
+        }
+
+        // GSAP - Hero
+        gsap.from("#hero-text > *", { y: 30, opacity: 0, duration: 0.8, stagger: 0.12, ease: "power4.out", delay: 0.2 });
+        gsap.from("#hero-visual", { x: 40, opacity: 0, duration: 1, ease: "power4.out", delay: 0.4 });
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

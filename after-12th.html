@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>After 12th | Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased bg-[#020617] text-white selection:bg-cyan-500/30">
+
+    <!-- ── NAVBAR ── -->
+    <nav class="fixed top-0 left-0 right-0 z-[100] px-6 py-4 flex items-center justify-between glass-nav">
+        <a href="index.html" class="flex items-center gap-2">
+            <div class="relative w-8 h-8">
+                <div class="absolute inset-0 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600"></div>
+                <div class="absolute inset-[2px] rounded-md bg-[#020617] flex items-center justify-center">
+                    <i data-lucide="map" class="w-4 h-4 text-cyan-400"></i>
+                </div>
+            </div>
+            <span class="font-black text-lg tracking-tight text-white">ROADMAP</span>
+        </a>
+        <div class="hidden md:flex items-center gap-2">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="after-10th.html" class="nav-link">After 10th</a>
+            <a href="after-12th.html" class="nav-link active">After 12th</a>
+            <a href="skill-programs.html" class="nav-link">Skill Programs</a>
+            <a href="dashboard.html" class="ml-2 w-10 h-10 rounded-full flex items-center justify-center border border-white/10 hover:border-cyan-500/40 transition-all">
+                <i data-lucide="user" class="w-5 h-5 text-slate-400"></i>
+            </a>
+        </div>
+        <button id="menu-toggle" class="md:hidden hamburger">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer md:hidden">
+        <a href="index.html" class="mobile-link">Home</a>
+        <a href="after-10th.html" class="mobile-link">After 10th</a>
+        <a href="after-12th.html" class="mobile-link active">After 12th</a>
+        <a href="skill-programs.html" class="mobile-link">Skill Programs</a>
+        <a href="dashboard.html" class="mobile-link">Dashboard</a>
+    </div>
+
+    <main class="pt-48 pb-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-20" id="header">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold border border-cyan-500/20 mb-6 uppercase tracking-widest">
+                    Professional Phase
+                </div>
+                <h1 class="text-6xl font-extrabold text-white mb-6 tracking-tight">Professional Paths</h1>
+                <p class="text-slate-400 text-xl max-w-2xl mx-auto leading-relaxed">Select your stream to explore degree options and specialized career roadmaps.</p>
+            </div>
+
+            <!-- Streams View (Initial) -->
+            <div id="streams-view" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8">
+                <!-- Science (PCM) -->
+                <div class="card-roadmap group cursor-pointer" onclick="showDetail('science_pcm')">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8 border border-blue-500/20 group-hover:bg-blue-500/20 transition-all">
+                        <i data-lucide="cpu" class="w-8 h-8 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-4 text-white">Science (PCM)</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8">Engineering, Tech, Aviation and Physical Sciences.</p>
+                    <div class="mt-auto flex items-center gap-2 text-blue-400 font-bold text-sm">
+                        View Options <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <!-- Science (PCB) -->
+                <div class="card-roadmap group cursor-pointer" onclick="showDetail('science_pcb')">
+                    <div class="w-16 h-16 bg-red-500/10 rounded-2xl flex items-center justify-center mb-8 border border-red-500/20 group-hover:bg-red-500/20 transition-all">
+                        <i data-lucide="microscope" class="w-8 h-8 text-red-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-4 text-white">Science (PCB)</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8">Medicine, Pharma, Biotech and Biological Sciences.</p>
+                    <div class="mt-auto flex items-center gap-2 text-red-400 font-bold text-sm">
+                        View Options <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <!-- Commerce -->
+                <div class="card-roadmap group cursor-pointer" onclick="showDetail('commerce')">
+                    <div class="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-8 border border-emerald-500/20 group-hover:bg-emerald-500/20 transition-all">
+                        <i data-lucide="trending-up" class="w-8 h-8 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-4 text-white">Commerce</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8">Business, Accounting, Law and Financial pathways.</p>
+                    <div class="mt-auto flex items-center gap-2 text-emerald-400 font-bold text-sm">
+                        View Options <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <!-- Arts -->
+                <div class="card-roadmap group cursor-pointer" onclick="showDetail('arts')">
+                    <div class="w-16 h-16 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-8 border border-purple-500/20 group-hover:bg-purple-500/20 transition-all">
+                        <i data-lucide="book-open" class="w-8 h-8 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-4 text-white">Arts</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8">Design, Media, Humanities and Social professional paths.</p>
+                    <div class="mt-auto flex items-center gap-2 text-purple-400 font-bold text-sm">
+                        View Options <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detail View (Degrees) -->
+            <div id="detail-view" class="hidden opacity-0">
+                <button onclick="hideDetail()" class="mb-12 flex items-center gap-3 text-slate-500 hover:text-white font-bold transition-all group">
+                    <i data-lucide="arrow-left" class="w-5 h-5 group-hover:-translate-x-1 transition-transform"></i> Back to Backgrounds
+                </button>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <div class="lg:col-span-4">
+                        <div id="detail-header" class="card-roadmap bg-slate-900/40">
+                            <div id="detail-icon" class="w-20 h-20 rounded-3xl flex items-center justify-center mb-8 shadow-inner"></div>
+                            <h2 id="detail-title" class="text-4xl font-extrabold mb-6 text-white tracking-tight"></h2>
+                            <p id="detail-desc" class="text-slate-400 leading-relaxed text-lg"></p>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-8">
+                        <div class="flex items-center justify-between mb-8">
+                            <h3 class="text-2xl font-bold flex items-center gap-3 text-white">
+                                Professional Degrees 
+                            </h3>
+                            <span class="bg-cyan-500/20 text-cyan-400 text-xs font-black px-3 py-1 rounded-full border border-cyan-500/20" id="course-count"></span>
+                        </div>
+                        <div id="course-list" class="space-y-4"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roadmap View (Deep-Dive) -->
+            <div id="roadmap-view" class="hidden opacity-0">
+                <button onclick="hideRoadmap()" class="mb-12 flex items-center gap-3 text-slate-500 hover:text-white font-bold transition-all group">
+                    <i data-lucide="arrow-left" class="w-5 h-5 group-hover:-translate-x-1 transition-transform"></i> Back to Options
+                </button>
+                <div class="max-w-4xl mx-auto space-y-12">
+                    <div class="text-center space-y-6">
+                        <div id="roadmap-icon-container" class="w-24 h-24 mx-auto rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(0,242,255,0.2)] border border-white/10 mb-8">
+                            <i id="roadmap-icon" data-lucide="cpu" class="w-12 h-12"></i>
+                        </div>
+                        <h2 id="roadmap-title" class="text-6xl font-black text-white tracking-tighter"></h2>
+                        <p id="roadmap-overview" class="text-xl text-slate-400 leading-relaxed"></p>
+                    </div>
+
+                    <div class="card-roadmap border-white/10 bg-white/5 mb-8">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                            <i data-lucide="info" class="w-5 h-5 text-blue-400"></i> How this course works
+                        </h3>
+                        <p id="roadmap-explanation" class="text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Card 1: Core Subjects & Topics -->
+                        <div class="card-roadmap border-cyan-500/20">
+                            <h4 class="text-cyan-400 font-bold text-sm uppercase tracking-widest mb-4 flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4"></i> Course Structure</h4>
+                            <div id="roadmap-duration" class="text-2xl font-bold text-white mb-6"></div>
+                            <h4 class="text-slate-500 font-bold text-sm uppercase tracking-widest mb-4">Core Subjects</h4>
+                            <div id="roadmap-subjects" class="flex flex-wrap gap-2 mb-6"></div>
+                            <h4 class="text-slate-500 font-bold text-sm uppercase tracking-widest mb-4">Key Topics Covered</h4>
+                            <div id="roadmap-topics" class="space-y-3"></div>
+                        </div>
+                        
+                        <!-- Card 2: Outcomes & Prerequisites -->
+                        <div class="card-roadmap border-purple-500/20">
+                            <h4 class="text-purple-400 font-bold text-sm uppercase tracking-widest mb-4 flex items-center gap-2"><i data-lucide="brain" class="w-4 h-4"></i> Prerequisites & Strengths</h4>
+                            <div id="roadmap-strong-subjects" class="flex flex-wrap gap-2 mb-6"></div>
+
+                            <h4 class="text-slate-500 font-bold text-sm uppercase tracking-widest mb-4">Essential Skills</h4>
+                            <div id="roadmap-skills" class="flex flex-wrap gap-2 mb-6"></div>
+
+                            <h4 class="text-slate-500 font-bold text-sm uppercase tracking-widest mb-4">Course Outcomes</h4>
+                            <div id="roadmap-outcomes" class="space-y-3"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="card-roadmap border-rose-500/20">
+                            <h4 class="text-rose-400 font-bold text-sm uppercase tracking-widest mb-4 flex items-center gap-2"><i data-lucide="file-check" class="w-4 h-4"></i> Entrance Exams</h4>
+                            <div id="roadmap-exams" class="space-y-3"></div>
+                        </div>
+                        <div class="card-roadmap border-emerald-500/20">
+                            <h4 class="text-emerald-400 font-bold text-sm uppercase tracking-widest mb-4 flex items-center gap-2"><i data-lucide="briefcase" class="w-4 h-4"></i> Career Scope & Opportunities</h4>
+                            <div id="roadmap-opportunities" class="space-y-3"></div>
+                        </div>
+                        <div class="card-roadmap border-blue-500/20">
+                            <h4 class="text-blue-400 font-bold text-sm uppercase tracking-widest mb-4 flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4"></i> Future Study Options</h4>
+                            <div id="roadmap-future-study" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/library-data.js"></script>
+    <script src="./js/library.js"></script>
+    <script>
+        // Init icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        
+        if (menuToggle && mobileDrawer) {
+            menuToggle.onclick = () => {
+                menuToggle.classList.toggle('active');
+                mobileDrawer.classList.toggle('active');
+                document.body.style.overflow = mobileDrawer.classList.contains('active') ? 'hidden' : '';
+            };
+        }
+
+        const streamData = {
+            science_pcm: {
+                title: "Engineering & Tech",
+                desc: "Physics, Chemistry, and Mathematics focus.",
+                color: "blue",
+                icon: "cpu",
+                courses: [
+                    { id: "science_pcm", name: "Engineering (B.Tech/B.E)" },
+                    { id: "science_pure", name: "Pure Science (B.Sc)" },
+                    { id: "arch", name: "Architecture (B.Arch)" },
+                    { id: "cs", name: "Computer Science" }
+                ]
+            },
+            science_pcb: {
+                title: "Medical & Life Sci",
+                desc: "Physics, Chemistry, and Biology focus.",
+                color: "red",
+                icon: "microscope",
+                courses: [
+                    { id: "science_pcb", name: "Medicine (MBBS)" },
+                    { id: "agri", name: "Agriculture (B.Sc)" },
+                    { id: "dental", name: "Dental (BDS)" },
+                    { id: "pharma", name: "Pharmacy (B.Pharm)" }
+                ]
+            },
+            commerce: {
+                title: "Business & Finance",
+                desc: "Management and Financial professional pathways.",
+                color: "emerald",
+                icon: "trending-up",
+                courses: [
+                    { id: "commerce_fin", name: "Chartered Accountancy" },
+                    { id: "mgmt", name: "Business Management (BBA)" }
+                ]
+            },
+            arts: {
+                title: "Arts & Law",
+                desc: "Creative and social professional pathways.",
+                color: "purple",
+                icon: "book-open",
+                courses: [
+                    { id: "arts_law", name: "Integrated Law (LLB)" },
+                    { id: "design", name: "Design (B.Des)" }
+                ]
+            }
+        };
+
+        window.showDetail = function(stream) {
+            const data = streamData[stream];
+            const streamsView = document.getElementById('streams-view');
+            const detailView = document.getElementById('detail-view');
+            const header = document.getElementById('header');
+            
+            document.getElementById('detail-title').textContent = data.title;
+            document.getElementById('detail-desc').textContent = data.desc;
+            document.getElementById('course-count').textContent = `${data.courses.length} Degrees`;
+            
+            const iconContainer = document.getElementById('detail-icon');
+            iconContainer.className = `w-20 h-20 rounded-3xl flex items-center justify-center mb-8 bg-${data.color}-500/10 border border-${data.color}-500/20`;
+            iconContainer.innerHTML = `<i data-lucide="${data.icon}" class="w-10 h-10 text-${data.color}-400"></i>`;
+            
+            const list = document.getElementById('course-list');
+            list.innerHTML = data.courses.map(c => `
+                <div class="card-roadmap p-6 flex items-center justify-between group cursor-pointer hover:border-${data.color}-500/50 hover:bg-${data.color}-500/5 transition-all" onclick="showRoadmap('${c.id}')">
+                    <span class="text-xl font-bold text-white group-hover:text-${data.color}-400">${c.name}</span>
+                    <i data-lucide="chevron-right" class="w-6 h-6 text-slate-700 group-hover:text-${data.color}-400 transition-all"></i>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+
+            gsap.to([streamsView, header], { opacity: 0, y: -20, duration: 0.3, stagger: 0.05, onComplete: () => {
+                streamsView.classList.add('hidden');
+                header.classList.add('hidden');
+                detailView.classList.remove('hidden');
+                gsap.fromTo(detailView, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 });
+            }});
+        };
+
+        window.hideDetail = function() {
+            const streamsView = document.getElementById('streams-view');
+            const detailView = document.getElementById('detail-view');
+            const header = document.getElementById('header');
+            
+            gsap.to(detailView, { opacity: 0, y: 20, duration: 0.3, onComplete: () => {
+                detailView.classList.add('hidden');
+                streamsView.classList.remove('hidden');
+                header.classList.remove('hidden');
+                gsap.fromTo([header, streamsView], { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.05 });
+            }});
+        };
+
+        window.showRoadmap = function(pathId) {
+            window.activeRoadmapId = pathId; // For Library context
+            try {
+                const path = AFTER_12TH_ROADMAPS[pathId];
+                if (!path) {
+                    alert("Path data not found for: " + pathId);
+                    return;
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                const detailView = document.getElementById('detail-view');
+                const roadmapView = document.getElementById('roadmap-view');
+
+                document.getElementById('roadmap-title').textContent = path.title || '';
+                document.getElementById('roadmap-overview').textContent = path.overview || '';
+                document.getElementById('roadmap-duration').textContent = path.duration || '';
+                
+                if (path.courseExplanation) {
+                    document.getElementById('roadmap-explanation').textContent = path.courseExplanation;
+                }
+
+                const icon = document.getElementById('roadmap-icon');
+                if (icon) {
+                    icon.setAttribute('data-lucide', path.icon || 'circle');
+                    icon.className = `w-12 h-12 text-${path.color || 'blue'}-400`;
+                }
+                
+                document.getElementById('roadmap-subjects').innerHTML = path.subjects ? path.subjects.map(s => `
+                    <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-slate-300">${s}</span>
+                `).join('') : '';
+
+                document.getElementById('roadmap-topics').innerHTML = path.topics ? path.topics.map(t => `
+                    <div class="flex items-start gap-3 text-slate-300 text-sm">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-500 mt-0.5 shrink-0"></i> <span>${t}</span>
+                    </div>
+                `).join('') : '';
+
+                document.getElementById('roadmap-strong-subjects').innerHTML = path.strongSubjects ? path.strongSubjects.map(s => `
+                    <span class="px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-bold text-purple-300">${s}</span>
+                `).join('') : '';
+
+                document.getElementById('roadmap-skills').innerHTML = path.skills ? path.skills.map(s => `
+                    <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-slate-400">${s}</span>
+                `).join('') : '';
+
+                document.getElementById('roadmap-outcomes').innerHTML = path.outcomes ? path.outcomes.map(o => `
+                    <div class="flex items-start gap-3 text-slate-300 text-sm">
+                        <i data-lucide="award" class="w-4 h-4 text-purple-500 mt-0.5 shrink-0"></i> <span>${o}</span>
+                    </div>
+                `).join('') : '';
+
+                document.getElementById('roadmap-exams').innerHTML = path.exams ? path.exams.map(e => `
+                    <div class="flex items-center gap-3 text-white font-bold">
+                        <div class="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e]"></div> ${e}
+                    </div>
+                `).join('') : '';
+
+                document.getElementById('roadmap-opportunities').innerHTML = path.opportunities ? path.opportunities.map(o => `
+                    <div class="px-4 py-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10 text-emerald-400 font-bold text-sm text-center">
+                        ${o}
+                    </div>
+                `).join('') : '';
+
+                document.getElementById('roadmap-future-study').innerHTML = path.futureStudy ? path.futureStudy.map(f => `
+                    <div class="flex items-start gap-3 text-slate-300 text-sm">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-blue-500 mt-0.5 shrink-0"></i> <span>${f}</span>
+                    </div>
+                `).join('') : '<p class="text-slate-500 italic text-sm text-center">Data coming soon...</p>';
+
+                lucide.createIcons();
+
+                gsap.to(detailView, { opacity: 0, y: -20, duration: 0.3, onComplete: () => {
+                    detailView.classList.add('hidden');
+                    roadmapView.classList.remove('hidden');
+                    gsap.fromTo(roadmapView, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" });
+                }});
+            } catch (err) {
+                console.error("Error in showRoadmap:", err);
+                alert("An error occurred while loading the path details. Please check the console.");
+            }
+        };
+
+        window.hideRoadmap = function() {
+            const detailView = document.getElementById('detail-view');
+            const roadmapView = document.getElementById('roadmap-view');
+
+            gsap.to(roadmapView, { opacity: 0, y: 30, duration: 0.3, onComplete: () => {
+                roadmapView.classList.add('hidden');
+                detailView.classList.remove('hidden');
+                gsap.fromTo(detailView, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.4 });
+            }});
+        };
+
+        gsap.from("#header > *", { opacity: 0, y: 20, stagger: 0.1, duration: 0.8, ease: "power4.out" });
+        gsap.from("#streams-view .card-roadmap", { y: 30, duration: 0.6, stagger: 0.1, delay: 0.1, ease: "power4.out" });
+    </script>
+</body>
+</html>

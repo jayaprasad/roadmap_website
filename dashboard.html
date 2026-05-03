@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview | ROADMAP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root { --accent: #00f2ff; }
+        body { font-family: 'Inter', sans-serif; background: #020617; color: white; margin: 0; }
+        
+        .sidebar { width: 280px; height: 100vh; position: fixed; left: 0; top: 0; background: rgba(8, 14, 30, 0.98); border-right: 1px solid rgba(255,255,255,0.05); backdrop-filter: blur(20px); z-index: 50; transition: transform 0.3s ease; }
+        .main-content { margin-left: 280px; padding: 40px; min-height: 100vh; }
+        
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); width: 85%; max-width: 300px; box-shadow: 0 0 100px rgba(0,0,0,0.8); }
+            .main-content { margin-left: 0; padding: 80px 16px 40px; }
+            .mobile-header { display: flex !important; }
+            .stat-card { padding: 20px; }
+            h2 { font-size: 2rem !important; }
+        }
+
+        .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 16px; color: #94a3b8; font-weight: 600; text-decoration: none; transition: all 0.2s; border: 1px solid transparent; margin: 4px 16px; }
+        .sidebar-link:hover { background: rgba(255,255,255,0.05); color: white; }
+        .sidebar-link.active { background: linear-gradient(135deg, rgba(0, 242, 255, 0.1), rgba(124, 58, 237, 0.1)); border-color: rgba(0, 242, 255, 0.2); color: var(--accent); }
+
+        .stat-card { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 32px; transition: transform 0.3s ease; }
+        .stat-card:hover { transform: translateY(-4px); border-color: rgba(0,242,255,0.2); }
+    </style>
+</head>
+<body data-no-chatbot="true">
+
+    <div class="mobile-header fixed top-0 left-0 right-0 h-16 bg-slate-950/80 backdrop-blur-lg border-bottom border-white/5 z-[60] hidden items-center justify-between px-6">
+        <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-md bg-cyan-400"></div>
+            <span class="font-black italic">ROADMAP</span>
+        </div>
+        <button onclick="document.getElementById('sidebar').classList.toggle('active')" class="p-2 text-slate-400">
+            <i data-lucide="menu"></i>
+        </button>
+    </div>
+
+    <aside id="sidebar" class="sidebar">
+        <div class="p-8 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center">
+                <i data-lucide="map" class="w-4 h-4 text-white"></i>
+            </div>
+            <span class="text-xl font-black tracking-tighter uppercase italic">ROADMAP</span>
+        </div>
+        <nav class="mt-4">
+            <a href="dashboard.html" class="sidebar-link active">
+                <i data-lucide="layout-grid" class="w-5 h-5"></i> Overview
+            </a>
+            <a href="marks.html" class="sidebar-link">
+                <i data-lucide="award" class="w-5 h-5"></i> Academics
+            </a>
+            <a href="analytics.html" class="sidebar-link">
+                <i data-lucide="bar-chart-3" class="w-5 h-5"></i> Performance
+            </a>
+            <a href="skill-programs.html" class="sidebar-link">
+                <i data-lucide="zap" class="w-5 h-5"></i> Skill Mastery
+            </a>
+        </nav>
+        <div class="absolute bottom-8 left-0 right-0 px-4">
+            <a href="index.html" class="sidebar-link text-slate-500 hover:text-white border-none">
+                <i data-lucide="log-out" class="w-4 h-4"></i> Exit Dashboard
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="max-w-7xl mx-auto pt-16 lg:pt-0">
+            <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-12">
+                <div>
+                    <h2 class="text-4xl font-black tracking-tighter">Student <span class="text-cyan-400">Hub</span></h2>
+                    <p class="text-slate-400 mt-2 font-medium">Welcome back to your unified control center.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-white/03 p-3 rounded-2xl border border-white/05">
+                    <div class="text-right">
+                        <p class="text-[10px] font-black uppercase text-slate-500">Academic Status</p>
+                        <p class="text-xs font-bold text-green-400 tracking-wide">● Elite Scholar</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-white/05 flex items-center justify-center border border-white/10">
+                        <i data-lucide="user" class="w-5 h-5 text-slate-300"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <div class="stat-card">
+                    <p class="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em] mb-3">Avg. Score</p>
+                    <h3 class="text-4xl font-black text-cyan-400" id="stat-avg">0%</h3>
+                </div>
+                <div class="stat-card">
+                    <p class="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em] mb-3">Tests Taken</p>
+                    <h3 class="text-4xl font-black text-purple-400" id="stat-tests">0</h3>
+                </div>
+                <div class="stat-card">
+                    <p class="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em] mb-3">Skill Mastery</p>
+                    <h3 class="text-4xl font-black text-amber-400" id="stat-skills">0</h3>
+                </div>
+                <div class="stat-card">
+                    <p class="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em] mb-3">Attendance</p>
+                    <h3 class="text-4xl font-black text-emerald-400">98%</h3>
+                </div>
+            </div>
+
+            <!-- Main Display Grid -->
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-8 mb-10">
+                <div class="xl:col-span-2 stat-card overflow-hidden">
+                    <h3 class="text-[10px] font-black uppercase text-slate-500 tracking-widest mb-8">Performance Trend</h3>
+                    <div class="h-[400px] relative">
+                        <canvas id="main-chart"></canvas>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3 class="text-[10px] font-black uppercase text-slate-500 tracking-widest mb-8">Skill Progress</h3>
+                    <div id="skill-progress-list" class="space-y-8">
+                        <!-- Dynamic Skills -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="stat-card">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-[10px] font-black uppercase text-slate-500 tracking-widest">Recent Activity</h3>
+                    <a href="marks.html" class="text-xs font-bold text-cyan-400">View All</a>
+                </div>
+                <div id="recent-activity-list" class="space-y-4">
+                    <!-- Dynamic Activity -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!window.store) return;
+
+            let mainChart = null;
+
+            function update(data) {
+                try {
+                    // Stats
+                    let totalMarks = 0, totalMax = 0, testCount = 0;
+                    const allTests = [];
+                    data.subjects.forEach(s => {
+                        s.tests.forEach(t => {
+                            totalMarks += Number(t.marks);
+                            totalMax += Number(t.maxMarks);
+                            testCount++;
+                            allTests.push({ sId: s.id, sName: s.name, ...t });
+                        });
+                    });
+
+                    document.getElementById('stat-avg').innerText = totalMax > 0 ? Math.round((totalMarks/totalMax)*100)+'%' : '0%';
+                    document.getElementById('stat-tests').innerText = testCount;
+
+                    // Chart
+                    const chartEl = document.getElementById('main-chart');
+                    if (chartEl) {
+                        const ctx = chartEl.getContext('2d');
+                        if (mainChart) mainChart.destroy();
+                        
+                        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+                        gradient.addColorStop(0, 'rgba(0, 242, 255, 0.2)');
+                        gradient.addColorStop(1, 'rgba(0, 242, 255, 0)');
+
+                        mainChart = new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                                datasets: [{
+                                    data: [65, 78, 72, 85, 82, 90],
+                                    borderColor: '#00f2ff',
+                                    backgroundColor: gradient,
+                                    fill: true,
+                                    tension: 0.4,
+                                    borderWidth: 3,
+                                    pointRadius: 4,
+                                    pointBackgroundColor: '#00f2ff'
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: { legend: { display: false } },
+                                scales: {
+                                    y: { beginAtZero: true, max: 100, grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#64748b' } },
+                                    x: { grid: { display: false }, ticks: { color: '#64748b' } }
+                                }
+                            }
+                        });
+                    }
+
+                    // Skills
+                    const skillList = document.getElementById('skill-progress-list');
+                    if (skillList && window.SKILL_ROADMAPS) {
+                        const completedTopics = JSON.parse(localStorage.getItem('completed_topics_db')) || {};
+                        const entries = Object.entries(window.SKILL_ROADMAPS).slice(0, 4);
+                        skillList.innerHTML = entries.map(([id, skill]) => {
+                            const total = skill.levels.reduce((acc, lvl) => acc + lvl.topics.length, 0);
+                            const done = Object.keys(completedTopics).filter(tid => tid.startsWith(id)).length;
+                            const p = total > 0 ? Math.round((done/total)*100) : 0;
+                            return `
+                                <div class="space-y-3">
+                                    <div class="flex justify-between text-[10px] font-black uppercase tracking-widest">
+                                        <span class="text-slate-500">${skill.name}</span>
+                                        <span class="text-cyan-400">${p}%</span>
+                                    </div>
+                                    <div class="w-full h-1 bg-white/05 rounded-full overflow-hidden">
+                                        <div class="h-full bg-cyan-400" style="width: ${p}%"></div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('');
+                        document.getElementById('stat-skills').innerText = Object.keys(window.SKILL_ROADMAPS).length;
+                    }
+
+                    // Recent Activity
+                    const recentList = document.getElementById('recent-activity-list');
+                    if (recentList) {
+                        allTests.sort((a,b) => new Date(b.date) - new Date(a.date));
+                        const latest = allTests.slice(0, 4);
+                        if (latest.length === 0) {
+                            recentList.innerHTML = '<div class="py-10 text-center text-slate-700 font-bold italic">No activity detected yet.</div>';
+                        } else {
+                            recentList.innerHTML = latest.map(t => `
+                                <div class="flex items-center justify-between p-5 rounded-2xl bg-white/03 border border-white/05 group hover:border-white/10 transition-all">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 rounded-xl bg-cyan-400/10 flex items-center justify-center text-cyan-400">
+                                            <i data-lucide="award" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-bold text-white">${t.name} <span class="text-slate-600 font-medium ml-2">${t.sName}</span></h4>
+                                            <p class="text-[10px] font-black text-slate-700 uppercase mt-1">${new Date(t.date).toLocaleDateString()}</p>
+                                        </div>
+                                    </div>
+                                    <button onclick="window.store.deleteTest('${t.sId}', '${t.id}')" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-700 hover:text-red-400 hover:bg-red-500/10 transition-all opacity-0 group-hover:opacity-100">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            `).join('');
+                        }
+                    }
+
+                    if (window.lucide) lucide.createIcons();
+                } catch (e) {
+                    console.error("Dashboard Update Fail:", e);
+                }
+            }
+
+            window.store.subscribe(update);
+            lucide.createIcons();
+            gsap.from(".stat-card", { duration: 1, y: 30, opacity: 0, stagger: 0.1, ease: "power4.out" });
+        });
+    </script>
+</body>
+</html>

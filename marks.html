@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics | ROADMAP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root { --accent: #00f2ff; --accent-glow: rgba(0, 242, 255, 0.3); }
+        body { font-family: 'Inter', sans-serif; background: #020617; color: white; margin: 0; overflow-x: hidden; }
+        
+        /* Sidebar */
+        .sidebar { width: 280px; height: 100vh; position: fixed; left: 0; top: 0; background: rgba(8, 14, 30, 0.95); border-right: 1px solid rgba(255,255,255,0.05); backdrop-filter: blur(20px); z-index: 50; transition: transform 0.3s ease; }
+        .main-content { margin-left: 280px; padding: 40px; min-height: 100vh; }
+        
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); width: 85%; max-width: 300px; box-shadow: 0 0 100px rgba(0,0,0,0.8); }
+            .main-content { margin-left: 0; padding: 80px 16px 40px; }
+            .mobile-header { display: flex !important; }
+            .glass-card { padding: 20px 16px; }
+            h2 { font-size: 1.75rem !important; }
+        }
+
+        .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 16px; color: #64748b; font-weight: 700; text-decoration: none; margin: 4px 16px; transition: all 0.2s; }
+        .sidebar-link:hover { background: rgba(255,255,255,0.05); color: white; }
+        .sidebar-link.active { background: linear-gradient(135deg, rgba(0, 242, 255, 0.1), rgba(124, 58, 237, 0.1)); border: 1px solid rgba(0, 242, 255, 0.2); color: var(--accent); }
+
+        /* Cards */
+        .glass-card { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 32px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+        .test-box { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px; padding: 24px; position: relative; transition: all 0.3s ease; }
+        .test-box:hover { background: rgba(255,255,255,0.04); border-color: rgba(0, 242, 255, 0.2); }
+
+        /* Inputs */
+        .input-premium { background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 14px 20px; color: white; width: 100%; transition: all 0.2s; }
+        .input-premium:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 15px var(--accent-glow); }
+
+        /* Buttons */
+        .btn-action { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: none; cursor: pointer; transition: all 0.2s; }
+        .btn-delete { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+        .btn-delete:hover { background: #ef4444; color: white; transform: scale(1.1); }
+        .btn-edit { background: rgba(0, 242, 255, 0.15); color: var(--accent); }
+        .btn-edit:hover { background: var(--accent); color: #020617; transform: scale(1.1); }
+
+        /* Modals */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.95); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+        .modal-overlay.active { display: flex; }
+
+        @media (max-width: 1024px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; padding: 20px; }
+            .mobile-header { display: flex !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-header fixed top-0 left-0 right-0 h-16 bg-slate-950/80 backdrop-blur-lg border-b border-white/5 z-[60] hidden items-center justify-between px-6">
+        <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-md bg-cyan-400"></div>
+            <span class="font-black italic text-cyan-400">ROADMAP</span>
+        </div>
+        <button onclick="document.getElementById('sidebar').classList.toggle('active')" class="p-2 text-slate-400">
+            <i data-lucide="menu"></i>
+        </button>
+    </div>
+
+    <aside id="sidebar" class="sidebar">
+        <div class="p-8 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center"><i data-lucide="map" class="w-4 h-4 text-white"></i></div>
+            <span class="text-xl font-black tracking-tighter uppercase italic text-white">ROADMAP</span>
+        </div>
+        <nav class="mt-4">
+            <a href="dashboard.html" class="sidebar-link"><i data-lucide="layout-grid" class="w-5 h-5"></i> Overview</a>
+            <a href="marks.html" class="sidebar-link active"><i data-lucide="award" class="w-5 h-5"></i> Academics</a>
+            <a href="analytics.html" class="sidebar-link"><i data-lucide="bar-chart-3" class="w-5 h-5"></i> Performance</a>
+            <a href="skill-programs.html" class="sidebar-link"><i data-lucide="zap" class="w-5 h-5"></i> Skill Mastery</a>
+        </nav>
+        <div class="absolute bottom-8 left-0 right-0 px-4">
+            <a href="index.html" class="sidebar-link text-slate-500 hover:text-white border-none">
+                <i data-lucide="log-out" class="w-4 h-4"></i> Exit Dashboard
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="max-w-6xl mx-auto pt-16 lg:pt-0">
+            <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
+                <div>
+                    <h2 class="text-5xl font-black tracking-tighter uppercase text-white">Academic <span class="text-cyan-400">Records</span></h2>
+                    <p class="text-slate-400 mt-2 font-medium">Track your journey to academic excellence.</p>
+                </div>
+                <button onclick="openSubjectModal()" class="w-full md:w-auto px-10 py-5 bg-cyan-400 text-slate-950 rounded-2xl font-black text-sm shadow-[0_0_30px_rgba(0,242,255,0.3)] hover:scale-[1.03] transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="plus" class="w-5 h-5"></i> New Subject
+                </button>
+            </header>
+
+            <div id="records-container" class="space-y-12">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal System -->
+    <div id="modal-overlay" class="modal-overlay">
+        <!-- Subject Modal -->
+        <div id="subject-modal" class="glass-card w-full max-w-lg hidden">
+            <h3 class="text-3xl font-black mb-8" id="s-title">Subject Settings</h3>
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-[10px] font-black uppercase text-slate-500 tracking-widest mb-3">Subject Name</label>
+                    <input type="text" id="s-input" class="input-premium font-bold text-xl" placeholder="e.g. Mathematics">
+                </div>
+                <div class="flex gap-4 pt-4">
+                    <button class="flex-1 py-4 bg-white/5 rounded-2xl font-bold" onclick="closeModal()">Cancel</button>
+                    <button class="flex-1 py-4 bg-cyan-400 text-slate-950 rounded-2xl font-black" onclick="saveSubject()">Confirm</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mark Modal -->
+        <div id="mark-modal" class="glass-card w-full max-w-lg hidden">
+            <h3 class="text-3xl font-black mb-8" id="t-title">Record Marks</h3>
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-[10px] font-black uppercase text-slate-500 tracking-widest mb-3">Exam Name</label>
+                    <input type="text" id="t-name" class="input-premium font-bold" placeholder="e.g. Midterm Assessment">
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] font-black uppercase text-slate-500 tracking-widest mb-3">Score</label>
+                        <input type="number" id="t-marks" class="input-premium font-bold text-center">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black uppercase text-slate-500 tracking-widest mb-3">Max Marks</label>
+                        <input type="number" id="t-max" class="input-premium font-bold text-center">
+                    </div>
+                </div>
+                <div class="flex gap-4 pt-4">
+                    <button class="flex-1 py-4 bg-white/5 rounded-2xl font-bold" onclick="closeModal()">Cancel</button>
+                    <button class="flex-1 py-4 bg-cyan-400 text-slate-950 rounded-2xl font-black" onclick="saveMark()">Save Record</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/store.js"></script>
+    <script>
+        let currentSid = null;
+        let currentTid = null;
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('active');
+            document.getElementById('subject-modal').classList.add('hidden');
+            document.getElementById('mark-modal').classList.add('hidden');
+        }
+
+        function openSubjectModal(sid = null) {
+            currentSid = sid;
+            const input = document.getElementById('s-input');
+            const title = document.getElementById('s-title');
+            if (sid) {
+                const sub = window.store.data.subjects.find(s => String(s.id) === String(sid));
+                input.value = sub.name;
+                title.innerText = "Edit Subject";
+            } else {
+                input.value = "";
+                title.innerText = "New Subject";
+            }
+            document.getElementById('modal-overlay').classList.add('active');
+            document.getElementById('subject-modal').classList.remove('hidden');
+            input.focus();
+        }
+
+        function openMarkModal(sid, tid = null) {
+            currentSid = sid;
+            currentTid = tid;
+            const nameIn = document.getElementById('t-name');
+            const marksIn = document.getElementById('t-marks');
+            const maxIn = document.getElementById('t-max');
+            const title = document.getElementById('t-title');
+
+            if (tid) {
+                const sub = window.store.data.subjects.find(s => String(s.id) === String(sid));
+                const test = sub.tests.find(t => String(t.id) === String(tid));
+                nameIn.value = test.name;
+                marksIn.value = test.marks;
+                maxIn.value = test.maxMarks;
+                title.innerText = "Edit Record";
+            } else {
+                nameIn.value = "";
+                marksIn.value = "";
+                maxIn.value = "";
+                title.innerText = "Add Record";
+            }
+            document.getElementById('modal-overlay').classList.add('active');
+            document.getElementById('mark-modal').classList.remove('hidden');
+        }
+
+        function saveSubject() {
+            const name = document.getElementById('s-input').value.trim();
+            if (!name) return;
+            if (currentSid) {
+                const sub = window.store.data.subjects.find(s => String(s.id) === String(currentSid));
+                if (sub) sub.name = name;
+                window.store.save();
+            } else {
+                window.store.addSubject(name);
+            }
+            closeModal();
+        }
+
+        function saveMark() {
+            const n = document.getElementById('t-name').value.trim();
+            const m = document.getElementById('t-marks').value;
+            const x = document.getElementById('t-max').value;
+            if (!n || m === "" || !x) return;
+
+            if (currentTid) {
+                window.store.updateTest(currentSid, currentTid, { name: n, marks: m, maxMarks: x });
+            } else {
+                window.store.addTest(currentSid, { name: n, marks: m, maxMarks: x });
+            }
+            closeModal();
+        }
+
+        // NO-FAIL ACTION HANDLERS
+        window.triggerSubjectDelete = (sid) => {
+            window.store.deleteSubject(sid);
+            // No confirm dialog - deletes instantly for maximum reliability
+        };
+
+        window.triggerMarkDelete = (sid, tid) => {
+            console.log("Triggering Delete for:", tid);
+            window.store.deleteTest(sid, tid);
+            // No confirm dialog - deletes instantly for maximum reliability
+        };
+
+        function render(data) {
+            const container = document.getElementById('records-container');
+            if (!data.subjects || data.subjects.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-card text-center py-32">
+                        <div class="w-20 h-20 bg-white/5 rounded-3xl mx-auto mb-8 flex items-center justify-center">
+                            <i data-lucide="book-open" class="w-10 h-10 text-slate-700"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-500">Academic Vault Empty</h3>
+                        <p class="text-slate-600 mt-2">Start by creating your first subject module.</p>
+                    </div>
+                `;
+                if(window.lucide) lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = data.subjects.map(s => {
+                const marksTotal = s.tests.reduce((a,b)=>a+Number(b.marks), 0);
+                const maxTotal = s.tests.reduce((a,b)=>a+Number(b.maxMarks), 0);
+                const average = maxTotal > 0 ? Math.round((marksTotal/maxTotal)*100) : 0;
+
+                return `
+                    <div class="glass-card group">
+                        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 mb-12">
+                            <div>
+                                <h3 class="text-4xl font-black tracking-tighter text-white uppercase">${s.name}</h3>
+                                <div class="flex items-center gap-4 mt-3">
+                                    <span class="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em]">${s.tests.length} TEST RECORDS</span>
+                                    <div class="w-1 h-1 rounded-full bg-slate-800"></div>
+                                    <span class="text-sm font-black text-cyan-400">PERFORMANCE: ${average}%</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 w-full lg:w-auto">
+                                <button onclick="openSubjectModal('${s.id}')" class="btn-action btn-edit"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
+                                <button onclick="triggerSubjectDelete('${s.id}')" class="btn-action btn-delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                <div class="h-8 w-[1px] bg-white/10 mx-2 hidden lg:block"></div>
+                                <button onclick="openMarkModal('${s.id}')" class="flex-1 lg:flex-none px-6 py-3 bg-cyan-400 text-slate-950 rounded-xl font-bold text-xs hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Record
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                            ${s.tests.map(t => {
+                                const p = Math.round((t.marks/t.maxMarks)*100);
+                                return `
+                                    <div class="test-box">
+                                        <div class="flex justify-between items-start mb-6">
+                                            <div>
+                                                <p class="text-[10px] font-black uppercase text-slate-500 tracking-widest mb-1">${t.name}</p>
+                                                <div class="text-3xl font-black text-white">${t.marks}<span class="text-slate-700 text-sm font-bold">/${t.maxMarks}</span></div>
+                                            </div>
+                                            <div class="flex gap-2">
+                                                <button onclick="openMarkModal('${s.id}', '${t.id}')" class="text-slate-500 hover:text-cyan-400 transition-colors"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                                <button onclick="triggerMarkDelete('${s.id}', '${t.id}')" class="text-slate-500 hover:text-red-400 transition-colors"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-between items-center mb-3">
+                                            <span class="text-[10px] font-black uppercase text-slate-600">${new Date(t.date).toLocaleDateString()}</span>
+                                            <span class="text-xs font-black ${p>=75?'text-green-400':'text-cyan-400'}">${p}%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-white/05 rounded-full overflow-hidden">
+                                            <div class="h-full bg-gradient-to-r from-cyan-400 to-purple-600 shadow-[0_0_10px_var(--accent-glow)]" style="width: ${p}%"></div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            if(window.lucide) lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.store) {
+                window.store.subscribe(render);
+                gsap.from("header", { duration: 0.8, y: -20, opacity: 0, ease: "power3.out" });
+            }
+        });
+    </script>
+</body>
+</html>
